@@ -194,8 +194,8 @@
   color: var(--text-muted);
 }
 
-.field input[type='text'],
-.field input[type='file'],
+.field input[type="text"],
+.field input[type="file"],
 .field textarea,
 .field select,
 .status-select {

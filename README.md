@@ -15,12 +15,14 @@ Audivex is an independent auditing platform built for the **Yubi Engineering Cam
 ## Quick Start
 
 ### 1. Configure Environment
+
 ```bash
 cp .env.example .env
 # Set GROQ_API_KEY in .env (and optionally GROQ_LLM_MODEL=openai/gpt-oss-20b)
 ```
 
 ### 2. Install & Run Tests
+
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
@@ -28,6 +30,7 @@ PYTHONPATH=src .venv/bin/pytest -v
 ```
 
 ### 3. One-Command Sample Evaluation (< 3 minutes)
+
 ```bash
 # Live Groq evaluation (uses GROQ_API_KEY from .env)
 PYTHONPATH=src .venv/bin/python -m audivex.runner --input data/sample_conversations.json --concurrency 4 --mode live
@@ -37,6 +40,7 @@ PYTHONPATH=src .venv/bin/python -m audivex.runner --input data/sample_conversati
 ```
 
 ### 4. Run Backend + Frontend Locally
+
 ```bash
 # Terminal 1: FastAPI backend (127.0.0.1:8000)
 PYTHONPATH=src .venv/bin/uvicorn audivex.api:app --host 127.0.0.1 --port 8000
@@ -47,6 +51,7 @@ npm --prefix frontend run dev
 ```
 
 ### 5. Docker
+
 ```bash
 docker build -t audivex .
 docker run --rm --env-file .env -p 8000:8000 audivex
@@ -55,6 +60,7 @@ docker run --rm --env-file .env audivex python -m audivex.runner --input data/sa
 ```
 
 ## Repository Layout
+
 - `src/audivex/` — Core models, policies, transcript normalizer, Groq STT/LLM adapters, deterministic verifier, pipeline, storage, FastAPI app, and concurrent batch runner.
 - `tests/` — Automated unit and API tests (`test_verifier.py`, `test_pipeline.py`, `test_api.py`, `test_runner.py`).
 - `data/sample_conversations.json` — Sample labeled evaluation conversations covering all policies and edge cases.
