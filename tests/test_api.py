@@ -209,3 +209,20 @@ def test_vercel_entrypoint_and_static_assets(tmp_path) -> None:
     spec.loader.exec_module(mod)
     assert hasattr(mod, "app")
 
+
+def test_vercel_localhost_db_falls_back_to_in_memory(monkeypatch) -> None:
+    monkeypatch.setenv("VERCEL", "1")
+    app = create_app(
+        settings=AudivexSettings(
+            groq_api_key="test-key",
+            database_url="postgresql://audivex:audivex@127.0.0.1:5432/audivex",
+        ),
+        pipeline=_make_stub_pipeline('{"proposed_status": "PASS", "findings": []}'),
+    )
+    with TestClient(app) as client:
+        health = client.get("/api/health")
+        assert health.status_code == 200
+        assert health.json()["storage_backend"] == "InMemoryAuditRepository"
+        assert client.get("/api/policies").status_code == 200
+
+

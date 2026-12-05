@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,8 +21,15 @@ from audivex.config import AudivexSettings, load_settings
 from audivex.models import AuditStatus, PolicyRule
 from audivex.pipeline import AuditPipeline
 from audivex.policies import PolicyRegistry
-from audivex.storage import AuditRepository, StoredAuditRecord, create_repository
+from audivex.storage import (
+    AuditRepository,
+    InMemoryAuditRepository,
+    StoredAuditRecord,
+    create_repository,
+)
 from audivex.transcriber import GroqWhisperTranscriber, TranscriptionError
+
+_LOGGER = logging.getLogger(__name__)
 
 _ALLOWED_ORIGINS = [
     "http://127.0.0.1:5173",
@@ -100,6 +109,20 @@ def _build_default_pipeline(
     )
 
 
+def _effective_database_url(raw_url: str | None) -> str | None:
+    if not raw_url or not raw_url.strip():
+        return None
+    cleaned = raw_url.strip()
+    if os.getenv("VERCEL"):
+        parsed = urlparse(cleaned)
+        if parsed.hostname in {"127.0.0.1", "localhost", "::1"}:
+            _LOGGER.warning(
+                "Ignoring localhost DATABASE_URL in Vercel serverless environment; using in-memory store."
+            )
+            return None
+    return cleaned
+
+
 def create_app(
     *,
     settings: AudivexSettings | None = None,
@@ -117,16 +140,28 @@ def create_app(
         if pipeline is not None
         else _build_default_pipeline(app_settings, policy_registry)
     )
-    active_repo = (
+    effective_db_url = _effective_database_url(app_settings.database_url)
+    active_repo: AuditRepository = (
         repository
         if repository is not None
-        else create_repository(app_settings.database_url)
+        else create_repository(effective_db_url)
     )
     semaphore = asyncio.Semaphore(app_settings.max_concurrency)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
-        await active_repo.initialize()
+        nonlocal active_repo
+        try:
+            await active_repo.initialize()
+        except Exception as exc:  # noqa: BLE001
+            if repository is not None:
+                raise
+            _LOGGER.warning(
+                "Database initialization failed (%s); falling back to in-memory storage.",
+                type(exc).__name__,
+            )
+            active_repo = InMemoryAuditRepository()
+            await active_repo.initialize()
         try:
             yield
         finally:
@@ -181,7 +216,9 @@ def create_app(
     async def health() -> HealthResponse:
         storage_backend = (
             "postgresql"
-            if app_settings.database_url and repository is None
+            if isinstance(active_repo, InMemoryAuditRepository) is False
+            and effective_db_url
+            and repository is None
             else type(active_repo).__name__
         )
         return HealthResponse(
