@@ -1,0 +1,67 @@
+:root {
+  /* 3-Color Cyber Clay System: Neutral Ceramic + Obsidian Navy + Precision Cobalt */
+  --cc-canvas: #eef2f6;
+  --cc-canvas-deep: #e4eaf1;
+  --cc-surface: #ffffff;
+  --cc-surface-soft: #f7f9fc;
+  --cc-well: #edf2f7;
+
+  --cc-navy: #0d1b2a;
+  --cc-navy-elevated: #162b42;
+  --cc-cobalt: #0284c7;
+  --cc-cobalt-hover: #0369a1;
+  --cc-cobalt-tint: #e0f2fe;
+  --cc-cobalt-ring: rgba(2, 132, 199, 0.18);
+
+  /* Ink & Hairlines */
+  --cc-ink: #0f172a;
+  --cc-ink-secondary: #334155;
+  --cc-ink-muted: #64748b;
+  --cc-border: #dbe3ec;
+  --cc-border-strong: #c4d0de;
+
+  /* Semantic Verification Colours (Reserved strictly for state & severity) */
+  --cc-pass-ink: #15803d;
+  --cc-pass-bg: #dcfce7;
+  --cc-pass-border: #86efac;
+
+  --cc-warn-ink: #b45309;
+  --cc-warn-bg: #fef3c7;
+  --cc-warn-border: #fcd34d;
+
+  --cc-fail-ink: #b91c1c;
+  --cc-fail-bg: #fee2e2;
+  --cc-fail-border: #fca5a5;
+
+  /* Controlled Cyber Clay Shadows */
+  --cc-shadow-clay:
+    0 10px 24px -8px rgba(13, 27, 42, 0.10),
+    0 2px 6px rgba(13, 27, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -2px 5px rgba(148, 163, 184, 0.14);
+
+  --cc-shadow-clay-sm:
+    0 4px 12px -3px rgba(13, 27, 42, 0.08),
+    0 1px 3px rgba(13, 27, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 3px rgba(148, 163, 184, 0.12);
+
+  --cc-shadow-control:
+    0 6px 14px -3px rgba(13, 27, 42, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.24);
+
+  --cc-shadow-well:
+    inset 0 2px 5px rgba(15, 23, 42, 0.07),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+
+  /* Geometry & Spacing */
+  --cc-radius-sm: 8px;
+  --cc-radius-md: 12px;
+  --cc-radius-lg: 16px;
+  --cc-radius-pill: 999px;
+
+  /* Typography */
+  --cc-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --cc-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

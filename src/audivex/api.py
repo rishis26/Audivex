@@ -332,9 +332,19 @@ def create_app(
                 raise HTTPException(status_code=404, detail="Not found")
             return FileResponse(icons_path, media_type="image/svg+xml")
 
+        @app.get("/logo.png", include_in_schema=False)
+        async def serve_logo() -> FileResponse:
+            logo_path = dist_dir / "logo.png"
+            if not logo_path.is_file():
+                raise HTTPException(status_code=404, detail="Not found")
+            return FileResponse(logo_path, media_type="image/png")
+
         @app.get("/", include_in_schema=False)
         async def serve_spa_root() -> FileResponse:
-            return FileResponse(dist_dir / "index.html")
+            return FileResponse(
+                dist_dir / "index.html",
+                headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
+            )
 
     return app
 

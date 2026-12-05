@@ -1,23 +1,4 @@
-:root {
-  --bg: #0b0f17;
-  --surface: #121826;
-  --surface-alt: #182032;
-  --border: #263147;
-  --text: #e5e7eb;
-  --text-muted: #9ca3af;
-  --accent: #6366f1;
-  --accent-hover: #818cf8;
-  --pass: #10b981;
-  --pass-bg: rgba(16, 185, 129, 0.14);
-  --fail: #ef4444;
-  --fail-bg: rgba(239, 68, 68, 0.14);
-  --warn: #f59e0b;
-  --warn-bg: rgba(245, 158, 11, 0.14);
-  --error: #f97316;
-  --error-bg: rgba(249, 115, 22, 0.14);
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
+@import './styles/tokens.css';
 
 * {
   box-sizing: border-box;
@@ -25,14 +6,25 @@
 
 body {
   margin: 0;
-  font-family: var(--sans);
-  background: var(--bg);
-  color: var(--text);
+  min-height: 100vh;
+  font-family: var(--cc-sans);
+  font-size: 14px;
   line-height: 1.5;
+  color: var(--cc-ink);
+  background: linear-gradient(180deg, var(--cc-canvas) 0%, var(--cc-canvas-deep) 100%);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 code,
-pre {
-  font-family: var(--mono);
+pre,
+.mono {
+  font-family: var(--cc-mono);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
